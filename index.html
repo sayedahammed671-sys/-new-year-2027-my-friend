@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হ্যাপি নিউ ইয়ার ২০২৭ ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for beautiful Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b, #0f172a, #020617);
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Shimmer Text Effect */
+        .shimmer-text {
+            background: linear-gradient(90deg, #f472b6, #fbbf24, #38bdf8, #f472b6);
+            background-size: 300% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 300% center; }
+        }
+
+        /* Heartbeat */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Smooth Fade In */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .fade-in-scale {
+            animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Background Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto flex flex-col items-center text-center">
+
+        <!-- Intro / Closed Gift Screen -->
+        <div id="intro-screen" class="glass-card rounded-3xl p-8 w-full fade-in-scale">
+            <div class="mb-4 text-sm font-medium tracking-widest uppercase text-pink-300">
+                একটি বিশেষ সারপ্রাইজ
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl font-bold mb-3 shimmer-text leading-tight">
+                হ্যালো প্রিয় বন্ধু! ✨
+            </h1>
+            
+            <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+                নতুন বছর ২০২৭ শুরু হতে যাচ্ছে! তোমার জন্য আমার পক্ষ থেকে একটি ছোট্ট উপহার অপেক্ষা করছে।
+            </p>
+
+            <!-- Interactive Gift Box Button -->
+            <button id="open-gift-btn" class="group relative inline-flex flex-col items-center justify-center focus:outline-none">
+                <div class="animate-float bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400 p-6 rounded-2xl shadow-lg shadow-pink-500/30 group-hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <!-- Inline SVG Gift Icon -->
+                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                    </svg>
+                </div>
+                <span class="mt-5 px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all duration-300 shadow-md">
+                    সারপ্রাইজটি খোলো 🎁
+                </span>
+            </button>
+        </div>
+
+        <!-- Revealed Surprise Card (Hidden Initially) -->
+        <div id="surprise-screen" class="hidden glass-card rounded-3xl p-6 sm:p-8 w-full fade-in-scale">
+            
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs sm:text-sm font-medium mb-4">
+                <span>🎉</span> শুভ নববর্ষ ২০২৭ <span>🎉</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h2 class="text-4xl sm:text-5xl font-bold shimmer-text mb-2 leading-tight">
+                হ্যাপি নিউ ইয়ার!
+            </h2>
+            <p class="text-amber-300 text-lg font-semibold mb-6">
+                প্রিয় বান্ধবী 💖
+            </p>
+
+            <!-- Friendship Message Box -->
+            <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-5 text-left space-y-3 mb-6 text-slate-200 text-sm sm:text-base leading-relaxed shadow-inner">
+                <p>
+                    নতুন বছর ২০২৭ তোমার জীবনে নিয়ে আসুক অফুরন্ত আনন্দ, শান্তি এবং অসংখ্য সুন্দর মুহূর্ত। 
+                </p>
+                <p>
+                    বিগত বছরটিতে তোমার সাথে কাটানো প্রতিটি মুহূর্ত, হাসি-ঠাট্টা এবং বন্ধুত্ব আমার কাছে অনেক স্পেশাল। নতুন বছরেও যেন আমাদের এই বন্ধুত্ব এভাবেই অটুট থাকে।
+                </p>
+                <p class="text-pink-300 font-medium">
+                    তোমার সব স্বপ্ন পূরণ হোক, আর মুখে সবসময় এই সুন্দর হাসিটি লেগে থাকুক। ভালো থেকো সবসময়! ✨
+                </p>
+            </div>
+
+            <!-- Mini Wishes Grid -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center">
+                    <span class="text-2xl mb-1">😊</span>
+                    <span class="text-xs text-slate-300">অফুরন্ত হাসি</span>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center">
+                    <span class="text-2xl mb-1">🌟</span>
+                    <span class="text-xs text-slate-300">সফলতা</span>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center">
+                    <span class="text-2xl mb-1 animate-heartbeat">💝</span>
+                    <span class="text-xs text-slate-300">অটুট বন্ধুত্ব</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="celebrate-more-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-lg shadow-pink-500/25 transition-all active:scale-95">
+                    আরও আতশবাজি ফোটাও 🎆
+                </button>
+                <button id="back-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-medium transition-all active:scale-95">
+                    আবার দেখো
+                </button>
+            </div>
+
+            <!-- Footer Signature -->
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400">
+                অনেক ভালোবাসা ও শুভেচ্ছা সহ • তোমার বন্ধু
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom JavaScript for Fireworks & Interactivity -->
+    <script>
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let fireworks = [];
+        let autoFireworkInterval;
+
+        // Resize canvas responsively
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Color palette for fireworks
+        const colors = ['#f472b6', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399', '#fb7185', '#fef08a'];
+
+        class Firework {
+            constructor(x, y, targetY, color) {
+                this.x = x;
+                this.y = y;
+                this.targetY = targetY;
+                this.color = color;
+                this.speed = Math.random() * 3 + 5;
+                this.trail = [];
+            }
+
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 5) this.trail.shift();
+                this.y -= this.speed;
+                return this.y <= this.targetY;
+            }
+
+            draw() {
+                ctx.beginPath();
+                if (this.trail.length > 0) {
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    ctx.lineTo(this.x, this.y);
+                }
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 4 + 1;
+                this.vx = Math.cos(angle) * velocity;
+                this.vy = Math.sin(angle) * velocity;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.gravity = 0.04;
+            }
+
+            update() {
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                return this.alpha <= 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function launchFirework(customX) {
+            const x = customX !== undefined ? customX : Math.random() * width;
+            const targetY = Math.random() * (height * 0.45) + height * 0.1;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            fireworks.push(new Firework(x, height, targetY, color));
+        }
+
+        function createExplosion(x, y, color) {
+            const count = 35;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].draw();
+                if (fireworks[i].update()) {
+                    createExplosion(fireworks[i].x, fireworks[i].y, fireworks[i].color);
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].draw();
+                if (particles[i].update()) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation on load
+        window.onload = function () {
+            animate();
+            // Gentle initial fireworks
+            autoFireworkInterval = setInterval(() => {
+                if (Math.random() > 0.4) launchFirework();
+            }, 1500);
+        };
+
+        // UI Interaction Logic
+        const introScreen = document.getElementById('intro-screen');
+        const surpriseScreen = document.getElementById('surprise-screen');
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        const celebrateMoreBtn = document.getElementById('celebrate-more-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        function burstCelebration() {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    launchFirework(width * 0.15 + Math.random() * width * 0.7);
+                }, i * 180);
+            }
+        }
+
+        openGiftBtn.addEventListener('click', () => {
+            introScreen.classList.add('hidden');
+            surpriseScreen.classList.remove('hidden');
+            burstCelebration();
+        });
+
+        celebrateMoreBtn.addEventListener('click', () => {
+            burstCelebration();
+        });
+
+        backBtn.addEventListener('click', () => {
+            surpriseScreen.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
